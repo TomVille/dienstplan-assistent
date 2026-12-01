@@ -348,3 +348,13 @@ test("Schulferien MV werden für den Monat erkannt", async () => {
   assert.equal(t.FER[2], "Weihnachtsferien");
   assert.equal(t.FER[3], undefined);
 });
+
+test("Vornacht folgt einer späteren Änderung am Vormonatsletzten", async () => {
+  const { t } = await loadApp();
+  fresh(t, 2026, 9).plan = { 31: "laura" };   // Oktober: letzter Dienst Laura
+  t.setMonth(2026, 10);
+  assert.equal(t.cur.prevNight, "laura");
+  t.setMonth(2026, 9); t.cur.plan[31] = "marie"; // Dienst umgetragen
+  t.setMonth(2026, 10);
+  assert.equal(t.cur.prevNight, "marie");
+});
