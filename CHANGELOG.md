@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.3.0 (2026-12-01)
+- Schulferien MV im Kalender; Vornacht übernimmt Änderungen am letzten Dienst des Vormonats
+
 ## 1.2.1 (2026-10-31)
 - Sichereres Speichern (alles oder nichts), korrekte Hinweise bei Übertrag, Rückgängig nach Excel-Import holt Notizen zurück, Update-Dialog zeigt Neuerungen
 
