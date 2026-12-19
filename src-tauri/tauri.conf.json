@@ -4,7 +4,9 @@
   "version": "1.3.0",
   "identifier": "de.regiovision.dienstplan-assistent",
   "build": {
-    "frontendDist": "../src"
+    "frontendDist": "../src",
+    "beforeBuildCommand": "node scripts/stand.mjs",
+    "beforeDevCommand": { "script": "node scripts/stand.mjs", "wait": true }
   },
   "app": {
     "withGlobalTauri": true,

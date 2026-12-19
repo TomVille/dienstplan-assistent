@@ -358,3 +358,11 @@ test("Vornacht folgt einer späteren Änderung am Vormonatsletzten", async () =>
   t.setMonth(2026, 10);
   assert.equal(t.cur.prevNight, "marie");
 });
+
+test("Fußzeile: Version und Commit-Zeit (Berliner Zeit), ohne Commit-Zeit nur die Version", async () => {
+  const { t, els } = await loadApp();
+  assert.match(els.stand.textContent, /^Version \d+\.\d+\.\d+$/); // stand.js wird im Test nicht geladen
+  assert.match(t.standText("2026-12-19T15:32:10Z"), /^Version \d+\.\d+\.\d+ · 19\.12\.2026, 16:32 Uhr$/);
+  assert.match(t.standText("2026-07-01T23:30:00+00:00"), / · 02\.07\.2026, 01:30 Uhr$/);
+  for (const iso of ["", "quatsch", "2026-13-40T99:00:00Z"]) assert.equal(t.standText(iso), els.stand.textContent);
+});

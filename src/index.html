@@ -20307,6 +20307,9 @@ table.set input{width:90px}
   </div>
 </div>
 
+<footer class="caption" id="stand" style="margin-top:24px"></footer>
+
+<script src="stand.js"></script>
 <script>
 (function(){
 "use strict";
@@ -20796,6 +20799,10 @@ async function checkUpdate(manual){var info=document.getElementById("updInfo");
   catch(e){info.textContent="Update-Prüfung nicht möglich: "+(e&&e.message||e)}}
 /* Start */
 document.getElementById("ver").textContent="v"+APP_VERSION;
+/* COMMIT_ZEIT kommt aus stand.js (scripts/stand.mjs, beim Build); fehlt sie, steht nur die Version da */
+function standText(iso){var d=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(iso)?new Date(iso):null;
+  return "Version "+APP_VERSION+(d&&!isNaN(d)?" · "+d.toLocaleString("de-DE",{timeZone:"Europe/Berlin",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr":"")}
+document.getElementById("stand").textContent=standText(window.COMMIT_ZEIT);
 initStore().then(function(o){S=o;var now=new Date();var sy=now.getFullYear(),sm=now.getMonth();if(now.getDate()>20){sm++;if(sm>11){sm=0;sy++}}setMonth(sy,sm);
   if(T&&T.updater){["updHead","updInfo","updRow"].forEach(function(id){document.getElementById(id).hidden=false});document.getElementById("btnUpdate").addEventListener("click",function(){checkUpdate(true)});setTimeout(function(){checkUpdate(false)},1500)}},function(){/* Datenbankfehler: steht schon in der Statuszeile, Planen bleibt gesperrt */});
 })();

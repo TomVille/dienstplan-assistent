@@ -29,4 +29,6 @@ git push && git push origin v1.1.0
 
 GitHub Actions baut dann die universelle macOS-App, signiert die Update-Datei und legt den Release mit `latest.json` an. Dafür muss im Repo das Secret `TAURI_SIGNING_PRIVATE_KEY` gesetzt sein (Inhalt der Datei `dienstplan.key`; der Schlüssel hat kein Passwort).
 
+In der Fußzeile stehen Version sowie Datum und Uhrzeit des Commits. Die Commit-Zeit schreibt `scripts/stand.mjs` vor jedem Build nach `src/stand.js` (nicht im Repo); beim Release ist es der Commit „Version x.y.z“.
+
 Die Oberfläche ist eine einzelne Datei `src/index.html`, die auch ohne App im Browser läuft (dann mit Browser-Speicher statt SQLite). Das Datenbankschema liegt in `src-tauri/migrations/`.
